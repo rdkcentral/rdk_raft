@@ -32,7 +32,7 @@ sys.path.append(os.path.join(dir_path, "../"))
 
 from raft.framework.plugins.ut_raft.configRead import ConfigRead
 from raft.framework.plugins.ut_raft.utBaseUtils import utBaseUtils
-from raft.framework.plugins.ut_raft.utPlaneController import utPlaneController
+from raft.framework.plugins.ut_raft.utUserResponse import utUserResponse
 from .DeepSleepControllerInterface import DeepSleepControllerInterface
 
 class actualDeepSleep(DeepSleepControllerInterface):
@@ -47,8 +47,8 @@ class actualDeepSleep(DeepSleepControllerInterface):
         self.session = session
         self.commandPrompt = prompt
         self.utilities = utBaseUtils()
-
-        self.utPlaneController = utPlaneController(self.session, port=self.port)
+        # Create user response Class
+        self.testUserResponse = utUserResponse()
 
     def getDeviceNetworkMACDetails(self):
         """
@@ -296,3 +296,4 @@ class actualDeepSleep(DeepSleepControllerInterface):
             print("Unknown trigger\n")
 
         return True
+

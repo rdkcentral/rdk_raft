@@ -20,7 +20,15 @@
 # * limitations under the License.
 # *
 #* ******************************************************************************
+import os
+import sys
+import yaml
+dir_path = os.path.dirname(os.path.realpath(__file__))
+sys.path.append(dir_path)
+sys.path.append(os.path.join(dir_path, "../../tests/raft/"))
+
 from .abstractHdmiController import HdmiInterface
+from framework.plugins.ut_raft.utUserResponse import utUserResponse
 
 class manualHdmiController(HdmiInterface):
     def __init__(self, logger, address, username, password, port:int=22, prompt:str='~#', control_port:int=8080):
@@ -31,6 +39,8 @@ class manualHdmiController(HdmiInterface):
         self.port = port
         self.prompt = prompt
         self.control_port = control_port
+        # Create user response Class
+        self.testUserResponse = utUserResponse()
 
     def sendEDIDRead(self, port: int, data: list):
         return True
